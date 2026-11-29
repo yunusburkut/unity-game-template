@@ -57,7 +57,7 @@ When `PLAN.md` Now holds a spec card (`gamekit:pipeline`), run each acceptance i
 only with evidence that shows its outcome, on the same line: `- [x] <item> - play-capture: shot 2 shows the HUD
 inside the safe area` or `- [x] <item> - Game/Ball.cs:41 resets it`. A compile pass shows only that the code
 compiles, never a behaviour. The evidence kinds are the card template's in `gamekit:pipeline`. An item that needs
-Play Mode stays unticked and moves to `PLAN.md` `## Pending Play Mode checks` and the handoff list. An item whose
+Play Mode stays unticked and moves to `docs/issues.md` `## Pending Play Mode checks` and the handoff list. An item whose
 check failed or could not run stays unticked with the state on its line (`- [ ] <item> - failed: <why>` or `- not
 run: <why>`), so a later session and the reviewers can tell them apart. An item whose play-capture did not run also
 gets a Pending Play Mode line (what to do and what to look at), since the user can check it by hand. Never reword an
@@ -79,7 +79,7 @@ first pass; a real device for feel and frame rate). Add a WebGL line when the ca
 audio, input or lifecycle changed (a dev build served over http, as `platform-targets` says), and the step 3 build
 lines for an ungated branch. Call out separately anything that needs an Inspector or scene change (a new serialized
 field left empty, a layer mask, a reference to assign), because nothing in the code reveals it. Every handoff line is
-also written under `PLAN.md` `## Pending Play Mode checks`, so it survives `/clear` and compaction and the next session
+also written under `docs/issues.md` `## Pending Play Mode checks`, so it survives `/clear` and compaction and the next session
 knows what still waits on the user: in the change's own commit, or in a follow-up `design: pending checks` commit
 when that one is already made; inside `/gamekit:feature` leave it uncommitted, its delivery step commits it, and
 inside `gamekit:pipeline` leave it for phase 7's last commit.

@@ -69,8 +69,8 @@ Scan `Assets/<Game>` (never `Assets/Feel`). State the denominator, "N dosya tara
 
 ## State
 
-- PLAN.md Pending Play Mode checks is empty, or the user accepted each check that stays.
-- No `[yüksek]` bug in PLAN.md Known issues (crash, data loss, cannot progress, or blocks a build/ship). A
+- docs/issues.md Pending Play Mode checks is empty, or the user accepted each check that stays.
+- No `[yüksek]` bug in docs/issues.md Known issues (crash, data loss, cannot progress, or blocks a build/ship). A
   `review <Base>: ` line carries the review rubric's tag: it counts only when it is one of these.
 - A spot where more than half of the playtesters got stuck (DESIGN.md Playtests) is fixed or accepted on a Decisions
   line.
@@ -145,9 +145,9 @@ exactly as printed (describing `HEAD` on the tagged build returns `v<this>` itse
   invent.
 - Order: the biggest change as the headline, then New, Changes (balance as before -> after from the ScriptableObject
   diff: "jump 4.0 -> 4.5"), Fixes (what the player saw: "Fixed a freeze when opening the shop", never a class name,
-  sha or stack-trace word), Known issues (from PLAN.md, in player words).
+  sha or stack-trace word), Known issues (from docs/issues.md, in player words).
 - A fix or a feature is listed only with a commit on the shipped tag and a Play Mode check the user confirmed. Done
-  checks leave PLAN.md, so the record is: the check is no longer in Pending Play Mode checks and its commit is on the
+  checks leave docs/issues.md, so the record is: the check is no longer in Pending Play Mode checks and its commit is on the
   tag, or a later commit's `Verified:` line or a DESIGN.md Playtests entry names it. A check still pending is not
   confirmed. A claim nobody can check is left out, not softened. Never promise a feature or a date.
 - Write in the store listing's language. Google Play's "What's new" takes about 500 characters and the App Store's

@@ -30,7 +30,7 @@ user-level `~/.claude/CLAUDE.md` "Parallel sessions" rule). Commit subject `area
 `tools:`, `gamekit:`, `packs:`), a body that says why, and a `Verified:` line naming what was run.
 
 Review, then push, without asking: when a task's last commit is in and its checks pass, one fresh read-only
-reviewer (a general-purpose agent, medium effort, the review tools only) reads this task's own commits (`git show
+reviewer (a general-purpose agent, model sonnet, medium effort, the review tools only) reads this task's own commits (`git show
 <its hashes>`) against this file. Fix only its real findings (a bug, a broken rule here; no nits), rerun the check
 the fix touches, commit, then `git push`. A push goes to `origin main` only: never force, never a tag unless
 releasing GameKit. When `git log @{u}..HEAD` also holds another running session's commits, do not push: that session
@@ -40,7 +40,7 @@ pushes them all after its own review. The permission prompt `git push` raises is
 
 | Changed | Run |
 |---|---|
-| Anything (one entry for all checks below) | `.\test-all.ps1`: every check that needs no Unity (static checks, the headless Blender run, the sync-template pipeline, the user-level layer, the pack merge dry run, hooks, plugin validate); the list and the run time are in its help block (`Get-Help .\test-all.ps1`). It takes 1-2 min with Blender installed and longer on a busy machine (nearly 5 min seen): run it with `run_in_background`, never on the default 120 s tool timeout. `-Full` adds `test-template.ps1` |
+| Anything (one entry for all checks below) | `.\test-all.ps1`: every check that needs no Unity (static checks, the headless Blender run, the sync-template pipeline, the user-level layer, the pack merge dry run, hooks, plugin validate); the list and the run time are in its help block (`Get-Help .\test-all.ps1`). It takes 1-2 min with Blender installed and longer on a busy machine (nearly 5 min seen; each section prints its time, and the headless Blender run is skipped when nothing it reads changed since its last pass): run it with `run_in_background`, never on the default 120 s tool timeout. `-Full` adds `test-template.ps1` |
 | `project/`, `packs/`, `packages/`, `new-game.ps1` | `.\test-template.ps1` (launches Unity, about 5-10 min: run it, and `test-all.ps1 -Full`, with `run_in_background`; each Unity launch is killed after 30 min, `-TimeoutMinutes`; `-Packs <changed pack>`, `-Tests` for the game's tests) |
 | `plugin/` | `claude plugin validate plugin` (the missing-version warning is intended), then `claude plugin update gamekit@unity-game-template` |
 | `plugin/hooks/`, a skill's `references/` index | Also `powershell -NoProfile -ExecutionPolicy Bypass -File plugin\test-hooks.ps1` (fixed payloads through the hooks, the genre index and source keys); a new hook path gets a case there |

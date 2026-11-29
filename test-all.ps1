@@ -1,7 +1,8 @@
 <#
 .SYNOPSIS
     One entry point for every check of the template. Fast static checks over the whole repo, then the plugin's hook
-    tests and validator; -Full adds test-template.ps1 (about 5 min, launches Unity).
+    tests and validator; -Full adds test-template.ps1 (about 5 min, launches Unity). Each section prints its run time;
+    the headless Blender run is skipped when nothing it reads changed since its last pass (-Full always runs it).
 
 .DESCRIPTION
     Static: every tracked JSON parses; every .ps1 parses and is ASCII or has a BOM (PowerShell 5.1 reads a BOM-less
@@ -75,7 +76,13 @@ function Check([string]$what, [bool]$ok, [string]$detail = '') {
     if ($ok) { Write-Host "  ok    $what" }
     else { Write-Host "  FAIL  $what  $detail" -ForegroundColor Red; $failures.Add($what) }
 }
-function Section([string]$title) { Write-Host "`n== $title" }
+# Each section's run time prints when the next one starts (Section '' closes the last), so a slow run names its cause
+$sectionName = ''; $sectionStart = Get-Date
+function Section([string]$title) {
+    if ($script:sectionName) { Write-Host ('  time  {0:N0} s' -f ((Get-Date) - $script:sectionStart).TotalSeconds) -ForegroundColor DarkGray }
+    $script:sectionName = $title; $script:sectionStart = Get-Date
+    if ($title) { Write-Host "`n== $title" }
+}
 $tracked = @(git ls-files)
 
 Section 'JSON'
@@ -476,8 +483,11 @@ if ($LASTEXITCODE -ne 0) { Write-Host '  skip  origin not reachable: pinned tag 
 elseif ($gkPin -and $remoteTags -notcontains $gkPin) { Write-Host "  warn  $gkPin exists locally but not on origin: games cannot resolve it until the tag is pushed" -ForegroundColor Yellow }
 # test-template.ps1 always uses a file: GameKit, so two template settings games rely on are checked here as text:
 # agents read package sources under Library/PackageCache (no deny may cover it), and WebGL saves survive a reload
+# (a deny always wins over an allow, so ~/.claude/settings.json's deny list counts too: it loads in every game)
 $gameSettings = Get-Content -LiteralPath 'project/.claude/settings.json' -Raw | ConvertFrom-Json
-$denyCache = @($gameSettings.permissions.deny | Where-Object { $_ -match '^Read\((?:\./|\*\*/)?Library/(?:\*|PackageCache)' })
+$userSettingsFile = Join-Path $env:USERPROFILE '.claude\settings.json'
+$userDeny = if (Test-Path -LiteralPath $userSettingsFile) { @((Get-Content -LiteralPath $userSettingsFile -Raw | ConvertFrom-Json).permissions.deny) } else { @() }
+$denyCache = @(@($gameSettings.permissions.deny) + $userDeny | Where-Object { $_ -match '^Read\((?:\./|\*\*/)?Library/(?:\*|PackageCache)' })
 $webgl = [IO.File]::ReadAllText((Resolve-Path -LiteralPath 'project/Assets/WebGLTemplates/Responsive/index.html'))
 Check 'project: no settings.json deny covers Library/PackageCache; the WebGL template keeps autoSyncPersistentDataPath: true' (-not $denyCache -and $webgl -match 'autoSyncPersistentDataPath:\s*true') ($denyCache -join ', ')
 # the ask and deny rules for git, gh, butler, steamcmd and unity are kept by hand in both shells' forms: a rule in one
@@ -627,8 +637,24 @@ $contractFile = Join-Path $skillDir 'unity-export\SKILL.md'
 $contract = if (Test-Path -LiteralPath $contractFile) {
     [regex]::Match([IO.File]::ReadAllText($contractFile), '(?s)## Blender side[^\n]*\n.*?```python\r?\n(.*?)```').Groups[1].Value
 }
+# The headless Blender run below is the slowest part (17 launches). It is skipped when nothing it reads changed since
+# its last passing run: the Blender exe, every tracked .py and toon-art file, the user-level Blender skills and the MCP
+# extension's blender_cli.py (path, size, write time). -Full always runs it. Ceiling: a change outside those files (an
+# add-on, a Python env var) is not seen; run -Full, or delete the stamp file.
+$bStamp = Join-Path $env:TEMP 'gk-test-all-blender.stamp'
+$bInputs = @($tracked | Where-Object { $_ -match '\.py$|^packs/toon-art/' } | ForEach-Object { Get-Item -LiteralPath $_ -ErrorAction SilentlyContinue })
+$bInputs += @('blender-director', 'blender-image-to-3d', 'unity-export', 'references' | ForEach-Object { Join-Path $skillDir $_ } |
+    Where-Object { Test-Path -LiteralPath $_ } | ForEach-Object { Get-ChildItem -LiteralPath $_ -Recurse -File })
+$bInputs += @(Get-ChildItem "$env:LOCALAPPDATA\Claude-Data\*\Claude Extensions\ant.dir.gh.blender.blender-mcp\blmcp\tools_helpers\blender_cli.py" -ErrorAction SilentlyContinue)
+if ($blender) { $bInputs += Get-Item -LiteralPath $blender }
+$bKey = ($bInputs | Where-Object { $_ } | ForEach-Object { '{0}|{1}|{2}' -f $_.FullName, $_.Length, $_.LastWriteTimeUtc.Ticks } | Sort-Object) -join "`n"
+$bKey = [BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash([Text.Encoding]::UTF8.GetBytes($bKey))) -replace '-'
+$bSkip = (-not $Full) -and $blender -and (Test-Path -LiteralPath $bStamp) -and ((Get-Content -LiteralPath $bStamp -Raw).Trim() -eq $bKey)
+$bFails = $failures.Count
 if ($blender -and -not $contract) {
     Check 'unity-export SKILL.md has the export_scene.fbx code block under "## Blender side"' $false $contractFile
+} elseif ($bSkip) {
+    Write-Host "  skip  headless Blender run: nothing it reads changed since its last pass (-Full runs it)"
 } elseif ($blender) {
     # Compiles every Python file Blender runs (the repo's packs and the user-level Blender skills) and exports a cube
     # with unity-export's FBX call verbatim. kit_common.py and city_assets.py are excerpts (kit_common needs a game's
@@ -885,6 +911,7 @@ except Exception as e: print('GKCLI error', str(e).splitlines()[0])
     } else { Write-Host '  skip  run_blender_cli end to end: no extension .venv python or no Blender' }
 } else { Write-Host '  skip  Blender MCP extension not installed' }
 if ($cliBlend) { Remove-Item -LiteralPath $cliBlend -ErrorAction SilentlyContinue }
+if ($blender -and $contract -and -not $bSkip -and $failures.Count -eq $bFails) { Set-Content -LiteralPath $bStamp -Value $bKey }
 # unity-editor-cli's CLI claims were checked on the version its SKILL.md stamps; a newer CLI may have moved them.
 # A warning, not a failure: re-check the claims, then move the stamp
 if (Get-Command unity -ErrorAction SilentlyContinue) {
@@ -1027,6 +1054,7 @@ if ($Full) {
     Check 'test-template.ps1' ($LASTEXITCODE -eq 0)
 }
 
+Section ''
 $sec = [math]::Round(((Get-Date) - $started).TotalSeconds)
 if ($failures.Count) { Write-Host "`nFAIL: $($failures.Count) check(s) in $sec s: $($failures -join '; ')" -ForegroundColor Red; exit 1 }
 Write-Host "`nPASS in $sec s$(if (-not $Full) { ' (static; -Full adds the Unity end-to-end run)' })" -ForegroundColor Green

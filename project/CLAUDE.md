@@ -11,7 +11,8 @@ Targets: PC (Windows, keyboard + mouse) and mobile (Android, iOS, touch); WebGL 
 URP, the new Input System only. UI is uGUI.
 TODO: orientation on phones (portrait / landscape), and whether a gamepad is in scope.
 
-Current state and handoff: @PLAN.md
+Current state and handoff: PLAN.md. It is not imported, because it grows and an import loads it into every session
+and subagent: read its Now and Next when a task starts (`devam`, `gamekit:pipeline` do).
 
 ## Assembly boundary
 
@@ -77,7 +78,8 @@ Development Build; where to fetch it per platform (adb, LocalLow, Xcode) is in `
   undo what the Editor wrote, and after a rewind run `gk-bridge refresh`.
 - One checkout writes code. A worktree has no Library and no Editor, so `gk-bridge` answers UNKNOWN there. Within a
   session, subagents only read; a second session writes here only on files the running one is not editing, else its
-  task is queued (the user-level `~/.claude/CLAUDE.md` "Parallel sessions" rule).
+  task is queued (the user-level `~/.claude/CLAUDE.md` "Parallel sessions" rule). PLAN.md, docs/issues.md and
+  DESIGN.md are shared: each session stages only its own hunks of them (`git add -p`), and a second M or L card waits.
 
 ## Agent bridge
 
@@ -117,7 +119,7 @@ method in `__GAME__.Editor` (its asmdef already references `Unity.Pipeline.Attri
 
 The task router sizes each task S, M or L. S: inspect the affected code, implement it, `gk-bridge refresh`, write
 the Play Mode checks (PC and, when input, UI or performance changed, the phone; `implementation-verification`) under
-PLAN.md Pending, commit, then tell me those checks. A change to a rule or a tuned value also updates its DESIGN.md
+docs/issues.md Pending, commit, then tell me those checks. A change to a rule or a tuned value also updates its DESIGN.md
 Rules (as built) line, worked example included, in the same commit. M and L run the `gamekit:pipeline` skill: the
 prompt becomes a spec card in PLAN.md Now, then plan, build with a gate per unit, verify, a scored review until every
 reviewer gives 9/10, and the handoff. `/gamekit:feature` runs the pipeline unattended, only when I ask. `review et` or
@@ -131,10 +133,11 @@ M and L, not S) I pick on an HTML decision page first; the picks go into the car
 verification is mine. Do not run the test suite, batch-mode Unity or a build as a routine completion
 step, and do not write tests for every small change; ask first (`unity-testing`).
 
-When a task ends, update PLAN.md (Now, Next, Pending Play Mode checks) in the same commit; done items leave the file.
-A Play Mode check I report as passing leaves Pending; one I report as failing becomes a Known issue.
+When a task ends, update PLAN.md (Now, Next) and docs/issues.md (Pending Play Mode checks) in the same commit; done
+items leave the file.
+A Play Mode check I report as passing leaves Pending; one I report as failing becomes a Known issue (docs/issues.md).
 A rule or architecture decision made in chat goes into DESIGN.md Decisions in the same commit. When I report a
-playtest, log it under DESIGN.md Playtests before fixing anything; bugs from it go to PLAN.md Known issues.
+playtest, log it under DESIGN.md Playtests before fixing anything; bugs from it go to docs/issues.md Known issues.
 A Known issue carries a severity tag: `[yüksek]` crash, data loss, cannot progress or blocks a build/ship; `[orta]` a
 feature broken with a workaround; `[düşük]` cosmetic or polish. A `review <Base>: ` line keeps the review rubric's
 tag, format and place (`gamekit:pipeline`); it blocks a release or earns a hotfix only when it is also a `[yüksek]`
@@ -145,7 +148,7 @@ Review, then push, without asking. With no `origin` yet, push nothing and ask me
 create __GAME__ --private --source . --remote origin --push` (private: Feel is committed). Otherwise an M or L task's
 pipeline review is its review. An S task, when its last commit is in: one fresh read-only reviewer reads this task's
 own commits (`git show <its hashes>`; another session may have commits on `main` too),
-`gamekit:unity-reviewer` when C# changed, else a general-purpose agent, medium effort. Fix only its real findings (a
+`gamekit:unity-reviewer` when C# changed, else a general-purpose agent, model sonnet, medium effort. Fix only its real findings (a
 bug, a broken rule; no nits), `gk-bridge refresh`, commit, then `git push` to `origin main`; never force. When
 `git log @{u}..HEAD` also holds another running session's commits, do not push: that session pushes them all after
 its own review. The permission prompt `git push` raises is mine to answer.

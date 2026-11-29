@@ -58,9 +58,10 @@ agent (gamekit:perf-auditor, gamekit:design-critic, gamekit:clarity-reviewer, ga
 For a build or patch-note check, first collect the previous tag and its git log range, the user's smoke answers and
 the WebGL .data.br size (gamekit:launch-review, "Shipping a build") and pass them in launch-auditor's brief.
 S - one sentence, place known, 1-3 files, no design choice: inspect the code, implement it, gate with `gk-bridge
-    refresh` in Bash (exit 0 = pass, 2 = unknown, never a pass), write the Play Mode checks under PLAN.md Pending
+    refresh` in Bash (exit 0 = pass, 2 = unknown, never a pass), write the Play Mode checks under docs/issues.md Pending
     (gamekit:implementation-verification), update the DESIGN.md Rules (as built) line when a rule or tuned value
-    changed, commit, then tell the user the checks. No review agent unless the user says review or puanla.
+    changed, commit, run the one pre-push reviewer the game's CLAUDE.md Git paragraph names (model sonnet, effort
+    medium), push, then tell the user the checks. No other review agent unless the user says review or puanla.
 M - several files, crosses Core/Game, one design choice, or a bug whose cause is not in one file: load the
     gamekit:pipeline skill and run it (spec card -> plan -> build with a gate per step -> verify -> scored review
     until 9/10 -> handoff). Bug: gamekit:bug-hunter first.

@@ -12,7 +12,7 @@ Non-negotiable, in every phase:
   `bash "${CLAUDE_PLUGIN_ROOT}/bin/gk-bridge" refresh`; it asks for permission.)
 - **One writer at a time** in this session (another session may write other files in the same checkout: the game's
   CLAUDE.md). The main session or one `gamekit:builder` writes code, never both; every other subagent
-  only reads code, and the workflow's card, plan, verify and handoff steps edit only PLAN.md and DESIGN.md, one at a
+  only reads code, and the workflow's card, plan, verify and handoff steps edit only PLAN.md, docs/issues.md and DESIGN.md, one at a
   time. While `/gamekit:feature` runs, the main session edits and commits nothing. No worktrees (they have no
   Library and no Editor).
 - **Scope is the spec card.** Nothing outside it is built; a good idea outside it goes to PLAN.md Next.
@@ -34,7 +34,8 @@ Non-negotiable, in every phase:
 ## 1 Spec: the prompt, made precise
 
 Rewrite the user's prompt into this card under PLAN.md `## Now` (replace the TODO line; a game without PLAN.md gets
-one with `## Now`, `## Next`, `## Pending Play Mode checks` and `## Known issues`). The card adds facts the
+one with `## Now` and `## Next`, and one without docs/issues.md gets that file with `## Pending Play Mode checks`
+and `## Known issues`; a PLAN.md that still holds those two sections moves them there first). The card adds facts the
 prompt left implicit (files, targets, existing helpers) and a checkable done; it never adds requirements. A design
 question ("would X feel good?", "is X fun?") is not a card: it is a spike, `gamekit:prototype`. "Does X work?" about
 existing code is a bug or a check, not a spike. "What should we add?" with no feature chosen is not a card either: it
@@ -168,7 +169,7 @@ Per unit, in order:
 ## 5 Verify
 
 Run the `implementation-verification` pass. It runs each Accept item's evidence check and ticks it with the evidence;
-items that need hands on the game move to PLAN.md Pending Play Mode checks. An item whose check failed or could not
+items that need hands on the game move to docs/issues.md Pending Play Mode checks. An item whose check failed or could not
 run stays unticked and goes to the reviewers as such.
 
 ## 6 Review: scored, fresh, until 9
@@ -191,9 +192,9 @@ run stays unticked and goes to the reviewers as such.
    A review-only run on other commits changes the Range and Spec lines as `references/review-only.md` says.
 3. The score is the rubric's arithmetic (its Score table is the single source of the weights: 10, -3 per [yüksek],
    -1 per [orta]) on each reviewer's listed findings; a different number the reviewer wrote is noted, not used.
-4. Before fixing, write the round into PLAN.md (files survive `/clear`; the fix commit carries it), then fix:
+4. Before fixing, write the round into PLAN.md and docs/issues.md (files survive `/clear`; the fix commit carries it), then fix:
    1. The scores go on the card's Review line.
-   2. Each [yüksek] and [orta] finding becomes a Known issues line
+   2. Each [yüksek] and [orta] finding becomes a docs/issues.md Known issues line
       `review <Base>: [orta] dosya:satır - <what> (<reviewer>) - <what breaks it> - düzeltme: <fix>`.
    3. **Pruning, the one rule for every round, the review-only path and phase 7:** this round's finding lines replace
       this card's finding lines from the round before. A `disputed` line stays until a newer dispute of the same
@@ -236,15 +237,15 @@ run stays unticked and goes to the reviewers as such.
 2. **Unverified units.** A Plan unit still unticked after `compile unverified` gets one more `gk-bridge refresh`
    first, with its waiting scene/prefab step on a pass (4.2); still unknown, it goes to Pending as 4.2 says and the
    handoff names it.
-3. **The handoff commit**, PLAN.md and DESIGN.md only, subject `design: hand off <goal>`, a body that lists the
+3. **The handoff commit**, PLAN.md, docs/issues.md and DESIGN.md only, subject `design: hand off <goal>`, a body that lists the
    scores, `Card: <Base>` and a Verified line naming the gates (as 4.4). It holds:
    1. The card's Assumptions copied to DESIGN.md Decisions.
    2. PLAN.md Now back to its TODO line. Nothing moves up from Next: a Next item reaches Now only through phase 1,
       when the user asks for it.
-   3. Pending Play Mode checks, each a concrete action with the expected result: for PC; for the phone when input,
+   3. docs/issues.md Pending Play Mode checks, each a concrete action with the expected result: for PC; for the phone when input,
       UI or performance changed; a WebGL line when the card's Targets include WebGL and save, audio, input or
       lifecycle changed. The reviewers' Inspector/scene steps and any builder note the user must act on go there too.
-   4. Known issues, as `review <Base>: ` lines: an [orta] a passing review left, a reviewer's unscored "Önceden:"
+   4. docs/issues.md Known issues, as `review <Base>: ` lines: an [orta] a passing review left, a reviewer's unscored "Önceden:"
       line, and an Accept item still unticked that is not a Play Mode check. The card's older lines are pruned by
       6.4.3 (`disputed` and `önceden` lines stay). What 6.4 already wrote stays as it is: never a second copy.
    5. PLAN.md Next: each [karar] item (with its options or the playtest to run) and a builder's needed extra. Next

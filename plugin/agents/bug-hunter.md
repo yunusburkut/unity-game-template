@@ -15,7 +15,7 @@ git command that changes state. Play Mode and the device are the user's; your ou
    sections run something (an EditMode test, `unity command script run`, Play Mode, a device log, a bisect, a
    `Debug.LogWarning` probe), that step is a proposal for the main conversation: name it in the report, never do it.
 2. Evidence: the whole error and stack trace you were given, `Logs/agent/console.log`, `Logs/agent/compile.log`,
-   `Logs/agent/build.log` for a build failure, and PLAN.md Known issues and Pending Play Mode checks (the same bug
+   `Logs/agent/build.log` for a build failure, and docs/issues.md (Known issues, Pending Play Mode checks) (the same bug
    logged before, a hypothesis already ruled out, the skill's same-bug-twice pattern). Never read `Logs/Editor.log`.
    Whether compile.log is fresh: `gk-bridge fresh` in Bash (if it is not found: `bash
    "${CLAUDE_PLUGIN_ROOT}/bin/gk-bridge" fresh`), read-only, nothing sent to Unity; never run any other gk-bridge

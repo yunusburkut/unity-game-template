@@ -28,7 +28,7 @@
 
 1. Unity açık kalsın. Sahnede kaydetmediğin değişiklik varsa iş vermeden önce kaydet (Ctrl+S). Unity
    birkaç saniyeliğine kendiliğinden Play'e girip çıkarsa (Claude'un kontrolü) dokunma.
-2. `PLAN.md` → Pending Play Mode checks: adımları oyunda dene, sonucu yaz: `hepsi tamam` ya da neyin bozulduğunu.
+2. `docs/issues.md` → Pending Play Mode checks: adımları oyunda dene, sonucu yaz: `hepsi tamam` ya da neyin bozulduğunu.
    `unverified` yazan satır Play Mode'da denenmez: Sinyaller'deki `unverified` satırını yap.
 3. `PLAN.md` → Next'te `[karar]` satırı varsa: seçeneği seç ya da istenen playtesti oyna, sonucu yaz.
 4. Sorulunca onay ver: build, test, push, ilk `/gamekit:feature` (izin kartı). Manual modda her dosya düzenlemesi de sorar; gözetimsiz iş için Auto mod

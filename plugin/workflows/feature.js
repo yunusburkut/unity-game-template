@@ -16,6 +16,7 @@ export const meta = {
 // FAIL or UNKNOWN gate instead of guessing. Builders run one at a time: Unity code has one writer (no worktrees), and
 // the main session writes nothing until this run reports.
 const SPEC = 'PLAN.md'
+const ISSUES = 'docs/issues.md' // Pending Play Mode checks and Known issues (the game's CLAUDE.md)
 const MAX_ROUNDS = 3
 // the request typed after /gamekit:feature, if any; with no card in Now it becomes one (pipeline phase 1)
 const ask = (args == null ? '' : typeof args === 'string' ? args : JSON.stringify(args)).trim()
@@ -33,7 +34,7 @@ const CHECK = {
     goal: { type: 'string' },
     accept: { type: 'array', items: { type: 'string' } },
     done: { type: 'array', items: { type: 'string' }, description: 'Plan lines already ticked [x]' },
-    disputes: { type: 'array', items: { type: 'string' }, description: '"## Known issues" lines "review <the card\'s Base>: disputed ...", verbatim' },
+    disputes: { type: 'array', items: { type: 'string' }, description: 'docs/issues.md "## Known issues" lines "review <the card\'s Base>: disputed ...", verbatim' },
   },
   required: ['card', 'ready', 'reason', 'base', 'goal', 'accept', 'done'],
 }
@@ -192,7 +193,7 @@ const checkCard = () => call(
   'unticked), returned "<sha> (önce: <x>)" when the card\'s commits carry "Card: <x>"; nothing found and no Plan line ' +
   'ticked -> `git rev-parse --short=7 HEAD`; nothing found with a Plan line ticked -> "yok". ' +
   'done = the Plan lines already ticked. ' +
-  'disputes = the card\'s "review <Base>: disputed" lines under "## Known issues". Do not edit anything.',
+  'disputes = the card\'s "review <Base>: disputed" lines under "## Known issues" in ' + ISSUES + '. Do not edit anything.',
   { label: 'kart kontrol', phase: 'Bağlam', schema: CHECK })
 
 phase('Bağlam')
@@ -288,7 +289,7 @@ phase('Doğrula')
 const verify = await call(
   'Verify ' + RANGE + ' against the spec card in ' + SPEC + '. Follow the ' +
   'gamekit:implementation-verification skill (load it with the Skill tool): run each Accept line\'s evidence check ' +
-  'and tick it in ' + SPEC + ' with its evidence, move Play Mode items to "## Pending Play Mode checks", and do not ' +
+  'and tick it in ' + SPEC + ' with its evidence, move Play Mode items to "## Pending Play Mode checks" in ' + ISSUES + ', and do not ' +
   'commit. Do not edit code.',
   { label: 'doğrula', phase: 'Doğrula', schema: VERIFY })
 // Accept items whose check failed or could not run: the reviewers score them, Teslim keeps the ones still unticked
@@ -451,7 +452,7 @@ const scores = rounds.map((r, i) => 'r' + (i + 1) + ' ' + r.map(s => short(s.rev
 
 phase('Teslim')
 // only lines the pipeline wrote are pruned: a Known issue the user reported (a failed Play Mode check) has no prefix
-const unticked = 'Every line you add under "## Known issues" starts with "review ' + KEY + ': "; Accept items still ' +
+const unticked = 'Every line you add under "## Known issues" in ' + ISSUES + ' starts with "review ' + KEY + ': "; Accept items still ' +
   'unticked in the card that are not Play Mode checks go there too. A "review ' + KEY + ': " line' +
   (ALIAS ? ' or "review ' + ALIAS + ': " line (this card\'s key before its Base was repaired)' : '') + ' already there that ' +
   'the lists below no longer name leaves the file; other lines (another card\'s key, or the user\'s with no prefix) ' +
@@ -470,22 +471,22 @@ const handoff = await call(passed
     'yaz) ya da kes (gk-bridge refresh ve bir Pending kontrolü ister)". ' +
     'Then copy the card\'s "Assumptions:" (unless "none") into DESIGN.md "## Decisions", one line each, and ' +
     'return them. ' + unticked + 'Then put "## Now" back to its TODO line (move nothing up from "## Next": a Next item ' +
-    'reaches Now only when the user asks for it) and keep "## Pending Play Mode checks" as concrete actions with the ' +
+    'reaches Now only when the user asks for it) and keep "## Pending Play Mode checks" in ' + ISSUES + ' as concrete actions with the ' +
     'expected result for PC and, when input, UI or performance changed, the phone.\n' +
-    list('Add these Inspector/scene steps to Pending Play Mode checks', steps) +
-    list('Add these under "## Known issues"', open.concat(gateNotes, older)) +
+    list('Add these Inspector/scene steps to Pending Play Mode checks in ' + ISSUES, steps) +
+    list('Add these under "## Known issues" in ' + ISSUES, open.concat(gateNotes, older)) +
     list('Add these user decisions under "## Next", options included', decisions) +
     list('Add these needed extras under "## Next"', extras) +
-    'Commit only PLAN.md and DESIGN.md with `git commit -F -`, subject "design: hand off ' + check.goal + '", a body ' +
+    'Commit only PLAN.md, ' + ISSUES + ' and DESIGN.md with `git commit -F -`, subject "design: hand off ' + check.goal + '", a body ' +
     'listing the review scores (' + scores.join('; ') + '), the line "Card: ' + KEY + '", and "Verified: workflow ' +
     'gates as listed in the earlier commits".'
   : 'The review of the spec card in ' + SPEC + (reviewed ? ' reached 9/10, but the co-op gate has blocking rows the user must answer first' : ' did not reach 9/10') + ' (gamekit:pipeline phase 6.6; load it with the Skill ' +
     'tool, and where it and this brief differ, the brief wins). Do NOT clear "## Now": keep the card, set its ' +
-    '"Review:" line to "' + scores[scores.length - 1] + '", and add the open findings under "## Known issues". ' + unticked + 'Return the card\'s Assumptions, and outOfScope empty (the scope audit is phase 7\'s).\n' + list('Open findings', open.concat(gateNotes, older)) +
+    '"Review:" line to "' + scores[scores.length - 1] + '", and add the open findings under "## Known issues" in ' + ISSUES + '. ' + unticked + 'Return the card\'s Assumptions, and outOfScope empty (the scope audit is phase 7\'s).\n' + list('Open findings', open.concat(gateNotes, older)) +
     list('Disputes, each kept as its "review ' + KEY + ': disputed" line', disputes) +
-    list('Inspector/scene steps for Pending Play Mode checks', steps) +
+    list('Inspector/scene steps for Pending Play Mode checks in ' + ISSUES, steps) +
     list('User decisions for "## Next", options included', decisions) + list('Needed extras for "## Next"', extras) +
-    'Commit only PLAN.md with `git commit -F -`, subject "design: review open for ' + check.goal + '", a body listing ' +
+    'Commit only PLAN.md and ' + ISSUES + ' with `git commit -F -`, subject "design: review open for ' + check.goal + '", a body listing ' +
     'the scores (' + scores.join('; ') + '), the line "Card: ' + KEY + '", and "Verified: ' +
     'workflow gates as listed in the earlier commits".',
   { label: passed ? 'teslim' : 'kart açık kaldı', phase: 'Teslim', schema: HANDOFF })

@@ -53,7 +53,7 @@ scope for readability only — it never ships, so it gets no performance work.
 
 ### 0. Separate the user's work from the pass
 
-Run `git status --porcelain -- Assets/<Game> PLAN.md docs/refactor-pass-log.md` (step 6 edits and
+Run `git status --porcelain -- Assets/<Game> docs/issues.md docs/refactor-pass-log.md` (step 6 edits and
 commits the last two). The survey counts uncommitted and untracked files on
 purpose, but the pass commits per item, and a commit stamped "refactor" must hold only the pass's
 own edits. If anything is listed, ask once: commit it first (the user's message, or an
@@ -110,7 +110,7 @@ Edit, then gate the item on `gk-bridge refresh` in Bash (if not found:
 a pass, 1 a fail, 2 unknown (no Editor, Play Mode, busy, timeout, stale compile). A change that
 does not compile is undone, not patched forward. On 2, commit the current item as below but with
 `Verified: compile unverified (<reason gk-bridge printed>); diff checklist read; Play Mode pending`,
-then stop the pass: start no further item, and put the compile check under PLAN.md
+then stop the pass: start no further item, and put the compile check under docs/issues.md
 `## Pending Play Mode checks` with step 5's Play Mode lines. Keep unrelated items out of the same
 edit so each one can be reverted alone.
 
@@ -165,11 +165,11 @@ catalog's section 7 gives: move `last-pass` to `HEAD`, add a dated section, and 
 user explicitly accepted as a trade-off to the single top-level *Accepted trade-offs* list so the
 next pass stays quiet about it.
 
-PLAN.md is the tracker; the ledger is the history. Write each Play Mode line under PLAN.md
+docs/issues.md is the tracker; the ledger is the history. Write each Play Mode line under docs/issues.md
 `## Pending Play Mode checks` (as `implementation-verification` requires), and each bug the user
 wants tracked under `## Known issues` with its severity tag from the game's CLAUDE.md; the ledger's
 *Play Mode check* and *Bugs seen* record the same lines for the pass, and when the two disagree
-PLAN.md wins. Commit the ledger and PLAN.md together, staged by path, as
+docs/issues.md wins. Commit the ledger and docs/issues.md together, staged by path, as
 `tools: refactor-pass log <date>` with a body that says what the pass changed and
 `Verified: <the gates the pass ran>; Play Mode pending`.
 

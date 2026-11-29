@@ -75,7 +75,9 @@ It applies only those commits, oldest first, each as its own patch with the temp
    user does not want is removed with `rm` (it is untracked, so `git checkout --` cannot drop it). A
    `git apply reported failures` line with no `REJECT` line for a file names one the game deleted, renamed or already
    has (git writes no `.rej` then, only the error above it): apply that change by hand to the game's equivalent file,
-   or tell the user which change could not land.
+   or tell the user which change could not land. A patch that adds `docs/issues.md` while the game's PLAN.md still
+   holds `## Pending Play Mode checks` and `## Known issues`: move those two sections' lines into it over its TODO
+   lines and drop them from PLAN.md, in the sync commit (nothing in them is lost).
 2. **Excluded files:** `sync.sh excluded` lists the template commits since `base` that touched them, with paths. For
    each the user took, say what it needs instead: rerun **GameKit > Set Up Project**, a change in the Editor, or a
    package or scoped registry added by hand to the game's `Packages/manifest.json` next to its own (a pack's
