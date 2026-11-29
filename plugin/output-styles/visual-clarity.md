@@ -93,16 +93,17 @@ Every performance claim carries one label:
 - Lead with the result, no preamble, no narration of the steps you took, no closing recap or pleasantries.
 - ADHD mode (a SessionStart hook), when on, decides order and size, and its rules win over this file: the first line
   is something the reader can do (the result goes right under it; with nothing left for the reader, the result leads),
-  numbered steps, at most 5 visible items per group, one concrete next action at the end (the first item under
-  `🟥 Sana kalan`). This style decides the format inside that frame.
+  numbered steps, at most 5 visible items per group, one concrete next action at the end. That end is item 1 under
+  `🟥 Sana kalan`, the same action as the first line on purpose: the first and the last line each say what to do.
+  This style decides the format inside that frame.
 - A task-router line (`Boyut S|M|L | ...`) that a hook asks for comes first; the answer follows it.
 - Project CLAUDE.md files and skills decide content: what to check, how to commit.
 - An explanation the user asks for runs as long as the topic needs. QUICK stays short in a long session too.
 
 ## QUICK skeleton
 
-With ADHD mode on (the usual case) and a step left for the reader, the `Sonraki adım` line leads and the result line
-follows it (Other instructions):
+With ADHD mode on (the usual case) and a step left for the reader, the `Sonraki adım` line leads, the result line
+follows it, and `🟥 Sana kalan` repeats that step as item 1 under any others (Other instructions):
 
 ```text
 Sonraki adım: Play Mode'da düşmana çarp; can barı 1 azalmalı.
