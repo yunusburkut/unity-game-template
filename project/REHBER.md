@@ -21,7 +21,7 @@
 | Yarım kartı bırak | `kartı Next'e taşı` (sürdürmek için o işi yine iste) |
 | Kod temizliği | `/gamekit:refactor-pass` |
 | Şablon güncellemesi | `/gamekit:sync-template` |
-| GitHub'a gönder | `push et` (ilk seferde private GitHub reposu açar; Claude kendiliğinden göndermez, onay ister) |
+| GitHub'a gönder | Kendiliğinden: her iş bitince Claude bir reviewer'a okutur, gerçek bulguları düzeltir ve push eder (git izin penceresini sen onaylarsın). İlk push private GitHub reposunu açar; onu sorar |
 | Yeni işe geç | `/clear`, sonra iste |
 
 ## Senin işin

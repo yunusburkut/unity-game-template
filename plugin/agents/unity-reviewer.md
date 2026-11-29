@@ -1,6 +1,6 @@
 ---
 name: unity-reviewer
-description: Use in an M/L pipeline review of C# changes, or when asked to review a diff, a file or recent commits (S tasks: only on request). Read-only: correctness, Core/Game boundary, lifecycle, platform gaps, per-frame allocations.
+description: Use in an M/L pipeline review of C# changes, or when asked to review a diff, a file or recent commits (S tasks: pre-push, or on request). Read-only: correctness, Core/Game boundary, lifecycle, platform gaps, per-frame allocations.
 tools: Read, Grep, Glob, Bash
 model: sonnet
 effort: medium

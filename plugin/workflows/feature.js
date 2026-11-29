@@ -519,4 +519,5 @@ return {
   accept: verify ? verify.accept : [],
   playmode: handoff.playmode,
   rulings: plan.rulings,
+  push: 'the main session pushes now, without asking (gamekit:pipeline phase 6 step 4; no origin: push nothing)',
 }

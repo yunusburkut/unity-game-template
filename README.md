@@ -74,7 +74,7 @@ oyuna göre eklenecek paketler (`packages.md`, artık `plugin/skills/unity-packa
 |---|---|
 | Core / Game / Editor / Tests assembly ayrımı, `Easing` örneği ve testleri, Main sahnesini hatasız çalıştıran PlayMode testi, telefonda 60 fps (`AppStartup`), clamp'li `SimulationStep` | `project/Assets/__GAME__/` |
 | CLAUDE.md, DESIGN.md (kararlar ve playtest kaydı dahil), CLAUDE.md'ye import edilen `PLAN.md`, README, `.editorconfig`, VS Code eklenti önerisi, `lean-code` kuralı | `project/` |
-| Tek dal akışı: her iş `main`'de, `area: özet` + `Verified:` commit biçimi, M/L işte puanlı review (her reviewer ≥9/10); her `git push` ve yayın aracı (`butler push`, `steamcmd`, `gh release`) onay ister, force push yasak | `project/CLAUDE.md`, `project/.claude/settings.json` |
+| Tek dal akışı: her iş `main`'de, `area: özet` + `Verified:` commit biçimi, M/L işte puanlı review (her reviewer ≥9/10), S işte push öncesi tek reviewer; push iş bitince sorulmadan yapılır ama `git push` ve yayın araçları (`butler push`, `steamcmd`, `gh release`) izin penceresi açar, force push yasak | `project/CLAUDE.md`, `project/.claude/settings.json` |
 | Git: LF, Unity Smart Merge (`.gitattributes` + `new-game.ps1` sürücüyü kaydeder), eksik `.meta`'yı reddeden pre-commit hook, isteğe bağlı LFS satırları | `project/.gitattributes`, `.githooks/` |
 | İzinler; C# LSP, context7 ve gamekit eklentileri | `project/.claude/settings.json` |
 
@@ -118,7 +118,7 @@ style'ı ve Blender → Unity export sözleşmesi (`unity-export`) gider. Taşı
 | Parça | Yer (`~/.claude/` altında) |
 |---|---|
 | Kullanıcı ayarları: iki hook'un kaydı (`hooks`: SessionStart → `adhd-mode.ps1`, UserPromptSubmit → `enhance-prompt.ps1`), `enabledPlugins` (gamekit, i-have-adhd, context7, csharp-lsp, skill-notlari), `extraKnownMarketplaces`, `outputStyle: "gamekit:Visual Clarity"`. Dosya yoksa hook script'leri kopyalansa da hiç çalışmaz; yeni makinede zaten bir `settings.json` varsa bu anahtarları içine birleştir | `settings.json` |
-| Kişisel kurallar ve yanıt biçimi | `CLAUDE.md`, `rules/lean-code.md`, `rules/unity-games.md` |
+| Kişisel kurallar ve yanıt biçimi; `CLAUDE.md`'deki "Parallel sessions" bölümü yeni bir işi kartsız ayrı oturumda başlatır, çakışan işi sorusuz sıraya alır | `CLAUDE.md`, `rules/lean-code.md`, `rules/unity-games.md` |
 | Görev yönlendirici ve ADHD modu (ADHD modu `i-have-adhd` plugin'inin skill'ini okur; plugin yoksa yalnız temel kurallarla çalışır) | `hooks/enhance-prompt.ps1`, `hooks/adhd-mode.ps1` |
 | Skill'ler | `skills/grill-me`, `skills/orchestrate`, `skills/blender-director`, `skills/blender-image-to-3d`, `skills/unity-export`, `skills/references`, `skills/synced` |
 | Yedek Blender skill'leri (listeye girmez, director dosya olarak okur) | `spares/blender-skills/` |

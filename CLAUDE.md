@@ -24,8 +24,17 @@ A pack README's first paragraph under its title says in a sentence what the pack
 
 ## Git
 
-Everything goes straight on `main`: no branches, no PRs. Commit subject `area: summary` (`project:`, `plugin:`,
+Everything goes straight on `main`: no branches, no PRs. The one exception is a parallel session's short-lived
+worktree branch, which that session lands on `main` by rebase and `git merge --ff-only` and then deletes (the
+user-level `~/.claude/CLAUDE.md` "Parallel sessions" rule). Commit subject `area: summary` (`project:`, `plugin:`,
 `tools:`, `gamekit:`, `packs:`), a body that says why, and a `Verified:` line naming what was run.
+
+Review, then push, without asking: when a task's last commit is in and its checks pass, one fresh read-only
+reviewer (a general-purpose agent, medium effort, the review tools only) reads this task's own commits (`git show
+<its hashes>`) against this file. Fix only its real findings (a bug, a broken rule here; no nits), rerun the check
+the fix touches, commit, then `git push`. A push goes to `origin main` only: never force, never a tag unless
+releasing GameKit. When `git log @{u}..HEAD` also holds another running session's commits, do not push: that session
+pushes them all after its own review. The permission prompt `git push` raises is the user's to answer.
 
 ## Checking a change
 

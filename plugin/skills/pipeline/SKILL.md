@@ -10,7 +10,8 @@ Non-negotiable, in every phase:
 - **Gates have three answers.** `gk-bridge refresh` exit 0 = pass, 1 = fail, 2 = unknown. Unknown is never a pass:
   nothing is committed as verified and the handoff says "compile unverified". (Not on PATH: run
   `bash "${CLAUDE_PLUGIN_ROOT}/bin/gk-bridge" refresh`; it asks for permission.)
-- **One writer at a time.** The main session or one `gamekit:builder` writes code, never both; every other subagent
+- **One writer at a time** in this session (another session may write other files in the same checkout: the game's
+  CLAUDE.md). The main session or one `gamekit:builder` writes code, never both; every other subagent
   only reads code, and the workflow's card, plan, verify and handoff steps edit only PLAN.md and DESIGN.md, one at a
   time. While `/gamekit:feature` runs, the main session edits and commits nothing. No worktrees (they have no
   Library and no Editor).
@@ -249,10 +250,15 @@ run stays unticked and goes to the reviewers as such.
    5. PLAN.md Next: each [karar] item (with its options or the playtest to run) and a builder's needed extra. Next
       keeps at most 5 items: merge related ones and list what still does not fit in the commit body, older
       non-decision items first; a [karar] line always stays in Next, past 5 if it must.
-4. **Tell the user** what now works, the assumptions and own calls taken (each to keep or change: a change is a fix
+4. **Push** right after the handoff commit, without asking, a `review open` or `kabul` handoff too (its open findings
+   are in Known issues): the scored review above was this task's review, so no second one runs. `git push` to
+   `origin main`, never force, as the game's CLAUDE.md Git paragraph says (including when another session's commits
+   hold the push back). With no `origin` yet, push nothing.
+5. **Tell the user** what now works, the assumptions and own calls taken (each to keep or change: a change is a fix
    now or a Next item), the scores, what stayed unverified (a compile first), the decisions waiting for them in Next,
-   the Play Mode checklist, and that `push et` sends the commits to GitHub. This is the content; the output style and
-   ADHD rules set the order and size, and the first Play Mode check is the closing next action.
+   the Play Mode checklist, and whether the commits were pushed (or, with no `origin`, that `push et` publishes the
+   repo). This is the content; the output style and ADHD rules set the order and size, and the first Play Mode check
+   is the closing next action.
 
 ## Longer than one session
 

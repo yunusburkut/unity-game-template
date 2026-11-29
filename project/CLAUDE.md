@@ -75,8 +75,9 @@ Development Build; where to fetch it per platform (adb, LocalLow, Xcode) is in `
   running (a PreToolUse hook enforces it);
   drive the Editor instead (`unity-editor-cli`). Commit before Editor-driven scene or prefab changes: `/rewind` cannot
   undo what the Editor wrote, and after a rewind run `gk-bridge refresh`.
-- One checkout writes code. A worktree has no Library and no Editor, so `gk-bridge` answers UNKNOWN there; parallel
-  agents only read.
+- One checkout writes code. A worktree has no Library and no Editor, so `gk-bridge` answers UNKNOWN there. Within a
+  session, subagents only read; a second session writes here only on files the running one is not editing, else its
+  task is queued (the user-level `~/.claude/CLAUDE.md` "Parallel sessions" rule).
 
 ## Agent bridge
 
@@ -140,8 +141,14 @@ tag, format and place (`gamekit:pipeline`); it blocks a release or earns a hotfi
 case above.
 
 Work straight on `main`: no feature branches, no PRs. Commit after each step that compiles.
-Push only when I ask. With no `origin` yet, the first push is `gh repo create __GAME__ --private --source . --remote origin
---push` (private: Feel is committed).
+Review, then push, without asking. With no `origin` yet, push nothing and ask me first: the first push is `gh repo
+create __GAME__ --private --source . --remote origin --push` (private: Feel is committed). Otherwise an M or L task's
+pipeline review is its review. An S task, when its last commit is in: one fresh read-only reviewer reads this task's
+own commits (`git show <its hashes>`; another session may have commits on `main` too),
+`gamekit:unity-reviewer` when C# changed, else a general-purpose agent, medium effort. Fix only its real findings (a
+bug, a broken rule; no nits), `gk-bridge refresh`, commit, then `git push` to `origin main`; never force. When
+`git log @{u}..HEAD` also holds another running session's commits, do not push: that session pushes them all after
+its own review. The permission prompt `git push` raises is mine to answer.
 
 When compacting, keep the files changed and the pending Play Mode checklist.
 
