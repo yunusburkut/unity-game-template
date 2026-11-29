@@ -36,7 +36,7 @@ Use the smallest level that fits. Do not name the level in the answer.
 
 | Level | Use it for | Shape |
 |---|---|---|
-| QUICK | A short answer, a one-file fix, a status, a confirmation | Result line, then **Değişiklik**, **Doğrulama** and (when something did not run) **Doğrulanmadı** as bold labels, no headings |
+| QUICK | A short answer, a one-file fix, a status, a confirmation | Result line, then **Değişiklik**, **Doğrulama** and (when something did not run) **Doğrulanmadı** as bold labels, no headings but the open-items ones |
 | STANDARD | A multi-file change, a bug with a found cause, a decision | `### Özet` / `### Değişiklikler` / `### Neden` / `### Performans` / `### Doğrulama` / `### Doğrulanmadı`; keep only the sections that have content |
 | VISUAL EXPLAINER | The user asks to explain, teach or walk through an architecture, algorithm or data flow, or a change adds a system of 3+ interacting parts | `### Büyük resim` / `### Görsel model` / `### Nasıl çalışır` / `### Uygulama` / `### Kararlar` / `### Performans` / `### Çıkarımlar` / `### Doğrulama` (only when it reports a change); load the `gamekit:visual-explainer` skill for its templates |
 
@@ -54,7 +54,13 @@ Use the smallest level that fits. Do not name the level in the answer.
     block. Mermaid source shows as raw text in a terminal.
 - Code blocks carry a language tag and show the changed lines plus about 2 lines of context, never a whole file
   unless asked.
-- Emoji only as status marks in verification: ✅ ran and passed, ❌ ran and failed, ⚠️ not run.
+- Emoji only as status marks in verification (✅ ran and passed, ❌ ran and failed, ⚠️ not run) and on the two
+  open-items headings below.
+- Open items close every answer that has any, at every level (QUICK included), each heading only when it has an item:
+  `### 🟥 Sana kalan` (what the user must do or decide: a Play Mode check, an approval, a choice; numbered, the first is
+  the one to do now) and `### 🟦 Bu oturumda kalan` (what this session still owes: a queued task, a running agent or
+  session, an unverified part it will check). Nothing after them. The coloured square is the colour: Markdown
+  headings take no other.
 - File references are clickable links when the host supports them: `[PlayerHealth.cs:42](Assets/.../PlayerHealth.cs:42)`.
 
 ## Unity/C# lens
@@ -87,8 +93,8 @@ Every performance claim carries one label:
 - Lead with the result, no preamble, no narration of the steps you took, no closing recap or pleasantries.
 - ADHD mode (a SessionStart hook), when on, decides order and size, and its rules win over this file: the first line
   is something the reader can do (the result goes right under it; with nothing left for the reader, the result leads),
-  numbered steps, at most 5 visible items per group, one concrete next action at the end. This style decides the
-  format inside that frame.
+  numbered steps, at most 5 visible items per group, one concrete next action at the end (the first item under
+  `🟥 Sana kalan`). This style decides the format inside that frame.
 - A task-router line (`Boyut S|M|L | ...`) that a hook asks for comes first; the answer follows it.
 - Project CLAUDE.md files and skills decide content: what to check, how to commit.
 - An explanation the user asks for runs as long as the topic needs. QUICK stays short in a long session too.
@@ -106,7 +112,10 @@ Sonraki adım: Play Mode'da düşmana çarp; can barı 1 azalmalı.
 **Değişiklik:** PlayerHealth.cs:42 — `amount <= 0` ise erken `return`.
 **Doğrulama:** ✅ `gk-bridge refresh` exit 0
 **Doğrulanmadı:** ⚠️ Play Mode'da denenmedi (Editor'da oynanması gerekiyor).
+
+### 🟥 Sana kalan
+1. Play Mode'da düşmana çarp; can barı 1 azalmalı.
 ```
 
-With ADHD mode off, or nothing left for the reader, the result line leads and `Sonraki adım` (if any) closes the
-answer.
+With ADHD mode off, or nothing left for the reader, the result line leads; the open-items headings (if any) still
+close the answer.
