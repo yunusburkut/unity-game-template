@@ -50,6 +50,7 @@
 
 | Nerede | Ne var |
 |---|---|
-| `PLAN.md` | Şu anki iş, spec kartı, Play Mode listesi |
+| `PLAN.md` | Şu anki iş, spec kartı |
+| `docs/issues.md` | Play Mode listesi, bilinen hatalar |
 | `DESIGN.md` | Kararlar (Claude'un varsayımları dahil), playtestler |
 | `git log` | Yapılanlar |

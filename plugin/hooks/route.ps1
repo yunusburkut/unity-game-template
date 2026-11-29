@@ -79,6 +79,16 @@ coop-chaos-design skill first (the ship gate), not straight to gamekit:prototype
 gate ships the card and one row needs measuring. A mechanic verdict ("bu mekanik iyi mi", "is this fun") goes to
 coop-chaos-design, not gamekit:design-critic; design-critic covers only the mechanic's levels and numbers.
 '@ }
+# A game made before docs/issues.md keeps Pending Play Mode checks and Known issues in PLAN.md, where no skill reads
+# them any more: every prompt says so until they move (one Select-String; silent once moved).
+$planF = Join-Path $root 'PLAN.md'
+if ((Test-Path -LiteralPath $planF) -and (Select-String -LiteralPath $planF -Pattern '^## (Pending Play Mode checks|Known issues)\s*$' -Quiet)) { Write-Output @'
+PLAN.md still holds "## Pending Play Mode checks" or "## Known issues", which every skill now reads from
+docs/issues.md. Before this task: move both sections with every line into docs/issues.md (create it with "# Issues"
+and those two headings), drop them from PLAN.md, change the game CLAUDE.md line "Current state and handoff:
+@PLAN.md" to the template's wording (PLAN.md not imported; read its Now and Next when a task starts), and commit
+those files alone: "design: move Pending and Known issues to docs/issues.md". Another session's lines move too.
+'@ }
 # Each keyword rule below prints only when the prompt holds its command form, so a follow-up pays for the core alone
 # and game words ("devam eden hareket", "NextLevel", "puan tablosu") print nothing extra. A short prompt is not skipped
 # by length: a short new task ("muzik ekle") needs the core. The commands' one-line summary is the game's CLAUDE.md

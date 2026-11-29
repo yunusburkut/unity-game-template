@@ -405,11 +405,11 @@ for (let round = 1; round <= MAX_ROUNDS; round++) {
   const fix = await call(
     'Unit: review fixes, round ' + round + ', for the spec card in ' + SPEC + '. This is gamekit:pipeline phase 6.4 ' +
     '(load it with the Skill tool; where it and this brief differ, the brief is the workflow\'s own state and wins). ' +
-    'Before fixing, write the round into ' +
+    'Before fixing, write the round into ' + ISSUES + ' and ' +
     SPEC + ', so a later session can go on from it: set the card\'s "Review:" line to "' + line + '", and write the rest ' +
     'of the round as gamekit:pipeline 6.4 says (skills/pipeline/SKILL.md; the card key is ' + KEY + ', each ' +
     'finding below is already in its line form). Then judge each finding against the code. Fix the real ones in one ' +
-    'commit (gate first) with ' + SPEC + ', and drop their lines; an Accept item you fix gets its evidence check run ' +
+    'commit (gate first) with ' + SPEC + ' and ' + ISSUES + ', and drop their lines; an Accept item you fix gets its evidence check run ' +
     'again and is ticked with it, and so does every ticked Accept item whose evidence file a fix commit touched (`git ' +
     'show --stat` over the round\'s fix commits: its file:line may have moved). For a finding that is wrong, change no code: add a ' +
     'dispute "<the finding\'s where, as given> - <file:line evidence>", and its line becomes "review ' + KEY +

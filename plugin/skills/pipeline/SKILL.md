@@ -10,10 +10,10 @@ Non-negotiable, in every phase:
 - **Gates have three answers.** `gk-bridge refresh` exit 0 = pass, 1 = fail, 2 = unknown. Unknown is never a pass:
   nothing is committed as verified and the handoff says "compile unverified". (Not on PATH: run
   `bash "${CLAUDE_PLUGIN_ROOT}/bin/gk-bridge" refresh`; it asks for permission.)
-- **One writer at a time** in this session (another session may write other files in the same checkout: the game's
-  CLAUDE.md). The main session or one `gamekit:builder` writes code, never both; every other subagent
-  only reads code, and the workflow's card, plan, verify and handoff steps edit only PLAN.md, docs/issues.md and DESIGN.md, one at a
-  time. While `/gamekit:feature` runs, the main session edits and commits nothing. No worktrees (they have no
+- **One writer at a time** in this session (another session may write other files in the same checkout, and its
+  own hunks of the shared PLAN.md, docs/issues.md and DESIGN.md: the game's CLAUDE.md). The main session or one
+  `gamekit:builder` writes code, never both; every other subagent only reads code, and the workflow's card, plan,
+  verify and handoff steps edit only PLAN.md, docs/issues.md and DESIGN.md, one at a time. While `/gamekit:feature` runs, the main session edits and commits nothing. No worktrees (they have no
   Library and no Editor).
 - **Scope is the spec card.** Nothing outside it is built; a good idea outside it goes to PLAN.md Next.
 - **Evidence or it did not happen.** Every ticked item names its evidence on the same line.

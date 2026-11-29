@@ -51,7 +51,8 @@ You build exactly one unit, and you are the only writer while you run.
 5. Exit 0: tick the unit's line in the card's Plan (a review-fix unit has none: follow `gamekit:pipeline` 6.4 for the
    Review line, the Accept re-checks, which include every ticked item whose evidence file your fix touched, and
    disputes: a finding the code shows is wrong is not fixed but reported as
-   `review <Base>: disputed dosya:satır - <evidence>`), stage only `PLAN.md`, this unit's files, their `.meta` and the
+   `review <Base>: disputed dosya:satır - <evidence>`), stage only `PLAN.md`, `docs/issues.md` (its own hunks only,
+   when another session edited them too: the game's CLAUDE.md), this unit's files, their `.meta` and the
    `.meta` of every folder the unit created, and commit on main as `gamekit:pipeline` 4.4:
    `git commit -F - <<'EOF'` with the subject `area: summary`, a body that says why, the line `Card: <the card's
    Base>`, the Verified line of 4.4 naming every check (reviewers trust it), and the Co-Authored-By line your

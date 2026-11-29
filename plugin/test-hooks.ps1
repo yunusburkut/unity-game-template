@@ -511,6 +511,9 @@ run 'bad usage is unknown' 2 frobnicate
     [IO.File]::WriteAllText((Join-Path $coop 'ProjectSettings\ProjectVersion.txt'), 'm_EditorVersion: 6000.6.0f1', $utf8)
     [IO.File]::WriteAllText((Join-Path $coop '.claude\skills\coop-chaos-design\SKILL.md'), "---`nname: coop-chaos-design`n---`n", $utf8)
     $r = & $route 'zipla ekle' $coop; Check 'route: a co-op game gets the coop-chaos-design note' ($r.out -match 'coop-chaos-design skill first') $r.out
+    Check 'route: a game with no PLAN.md sections to move gets no move note' ($r.out -notmatch 'docs/issues.md\. Before this task') $r.out
+    [IO.File]::WriteAllText((Join-Path $coop 'PLAN.md'), "# Plan`n`n## Now`nTODO`n`n## Known issues`n- [orta] x`n", $utf8)
+    $r = & $route 'zipla ekle' $coop; Check 'route: a PLAN.md still holding Known issues gets the move note' ($r.out -match 'docs/issues.md\. Before this task') $r.out
     # The skip rules (slash, notifications, replies) are kept equal to the global router's on purpose (route.ps1 header).
     $ep = Join-Path $HOME '.claude\hooks\enhance-prompt.ps1'
     if (Test-Path -LiteralPath $ep) {

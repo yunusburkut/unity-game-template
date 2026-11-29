@@ -98,7 +98,7 @@ nothing before the commit. Name the confirmed cause in the handoff and the commi
 hand the runtime check back as a Play Mode checklist (`implementation-verification`), and call anything checked only by
 reading unverified.
 
-**Same bug twice: look for the pattern.** When `git log` shows this bug class fixed before, or three or more PLAN.md
+**Same bug twice: look for the pattern.** When `git log` shows this bug class fixed before, or three or more docs/issues.md
 Known issues lines sit in one system, find what they share and fix that once (`unity-architecture`), not one more
 instance.
 

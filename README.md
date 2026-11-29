@@ -73,7 +73,7 @@ oyuna göre eklenecek paketler (`packages.md`, artık `plugin/skills/unity-packa
 | İçerik | Nerede |
 |---|---|
 | Core / Game / Editor / Tests assembly ayrımı, `Easing` örneği ve testleri, Main sahnesini hatasız çalıştıran PlayMode testi, telefonda 60 fps (`AppStartup`), clamp'li `SimulationStep` | `project/Assets/__GAME__/` |
-| CLAUDE.md, DESIGN.md (kararlar ve playtest kaydı dahil), CLAUDE.md'ye import edilen `PLAN.md`, README, `.editorconfig`, VS Code eklenti önerisi, `lean-code` kuralı | `project/` |
+| CLAUDE.md, DESIGN.md (kararlar ve playtest kaydı dahil), `PLAN.md` (import edilmez), `docs/issues.md` (Play Mode kontrolleri, bilinen hatalar), README, `.editorconfig`, VS Code eklenti önerisi, `lean-code` kuralı | `project/` |
 | Tek dal akışı: her iş `main`'de, `area: özet` + `Verified:` commit biçimi, M/L işte puanlı review (her reviewer ≥9/10), S işte push öncesi tek reviewer; push iş bitince sorulmadan yapılır ama `git push` ve yayın araçları (`butler push`, `steamcmd`, `gh release`) izin penceresi açar, force push yasak | `project/CLAUDE.md`, `project/.claude/settings.json` |
 | Git: LF, Unity Smart Merge (`.gitattributes` + `new-game.ps1` sürücüyü kaydeder), eksik `.meta`'yı reddeden pre-commit hook, isteğe bağlı LFS satırları | `project/.gitattributes`, `.githooks/` |
 | İzinler; C# LSP, context7 ve gamekit eklentileri | `project/.claude/settings.json` |
