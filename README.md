@@ -123,6 +123,7 @@ style'ı ve Blender → Unity export sözleşmesi (`unity-export`) gider. Taşı
 | Skill'ler | `skills/grill-me`, `skills/orchestrate`, `skills/blender-director`, `skills/blender-image-to-3d`, `skills/unity-export`, `skills/references`, `skills/synced` |
 | Yedek Blender skill'leri (listeye girmez, director dosya olarak okur) | `spares/blender-skills/` |
 | Sonnet'te çalışan `Explore` agent'ı | `agents/Explore.md` |
+| rtk (isteğe bağlı): Bash'teki `git status/log/show`, test ve `grep` çıktısını model okumadan önce özetler. Kurulum `winget install rtk-ai.rtk`; `settings.json`'da `PreToolUse` (matcher `Bash`) → `rtk hook claude`; her `Bash(git ...)` ask kuralının `Bash(rtk git ...)` ikizi (hook `git push -f`'i `rtk git push -f` yapar, eski kural tutmaz); `~/.local/bin/rtk` (winget'in yeni PATH'ini görmeyen açık oturumlar için exe'ye yönlendiren betik). Pipe'lı komuta dokunmaz; `git show` gövdeyi atar, hunk'ları tutar; ham çıktı `rtk bypass <komut>`, kazanç `rtk gain` | `settings.json`, `~/.local/bin/rtk` |
 | "Skill notları" modu: template ve oyun oturumlarında sohbetin yanında açılan gamekit skill paneli (`yerel-modlar` marketplace'i bu klasördür) | `mods/` (`.claude-plugin/marketplace.json` + `skill-notlari/`) |
 
 Yeni bir bilgisayarda: yukarıdaki parçaları yedekten `~/.claude/` altına kopyala, `gh auth login` (git push için

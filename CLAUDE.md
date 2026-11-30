@@ -31,7 +31,8 @@ user-level `~/.claude/CLAUDE.md` "Parallel sessions" rule). Commit subject `area
 
 Review, then push, without asking: when a task's last commit is in and its checks pass, one fresh read-only
 reviewer (a general-purpose agent, model sonnet, medium effort, the review tools only) reads this task's own commits (`git show
-<its hashes>`) against this file. Fix only its real findings (a bug, a broken rule here; no nits), rerun the check
+<its hashes>`; under the rtk hook that shows only the subject, so the body is `git log -1 --format=%B <hash>`) against
+this file. Fix only its real findings (a bug, a broken rule here; no nits), rerun the check
 the fix touches, commit, then `git push`. A push goes to `origin main` only: never force, never a tag unless
 releasing GameKit. When `git log @{u}..HEAD` also holds another running session's commits, do not push: that session
 pushes them all after its own review. The permission prompt `git push` raises is the user's to answer.

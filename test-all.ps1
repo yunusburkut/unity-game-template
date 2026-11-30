@@ -562,6 +562,15 @@ Section 'This machine: headless Blender and the user-level skills (a FAIL here i
 $pieces = 'skills\grill-me', 'skills\orchestrate', 'skills\unity-export', 'skills\blender-director', 'skills\blender-image-to-3d', 'rules\unity-games.md', 'hooks\enhance-prompt.ps1', 'mods\skill-notlari\hooks\register.tsx'
 $noPiece = @($pieces | Where-Object { -not (Test-Path -LiteralPath (Join-Path $env:USERPROFILE ".claude\$_")) } | ForEach-Object { '~/.claude/' + ($_ -replace '\\', '/') })
 Check "user-level layer: all $($pieces.Count) pieces in ~/.claude (README, Global Claude katmani)" (-not $noPiece) ("missing: " + ($noPiece -join ', '))
+# rtk (optional): its Bash hook rewrites "git push -f" to "rtk git push -f", which no "Bash(git ...)" ask rule matches,
+# so each needs an "rtk "-prefixed twin; and the rewritten command needs rtk on Bash's PATH (the ~/.local/bin shim)
+$userJson = Get-Content -LiteralPath (Join-Path $env:USERPROFILE '.claude\settings.json') -Raw
+if ($userJson -match '"rtk hook claude"') {
+    $userAsk = @(($userJson | ConvertFrom-Json).permissions.ask)
+    $noTwin = @($userAsk | Where-Object { $_ -like 'Bash(git *' } | Where-Object { $userAsk -notcontains ($_ -replace '^Bash\(', 'Bash(rtk ') })
+    $noShim = -not (Test-Path -LiteralPath (Join-Path $env:USERPROFILE '.local\bin\rtk'))
+    Check 'user-level rtk hook: every Bash(git ...) ask rule has its Bash(rtk git ...) twin, ~/.local/bin/rtk shim present' (-not $noTwin -and -not $noShim) ("no twin: " + ($noTwin -join ', ') + $(if ($noShim) { '; no ~/.local/bin/rtk' }))
+}
 # what the user layer restates from the plugin: grill-me's game branch writes pipeline's card (its fields, then phase 1
 # L's closing line), and unity-games.md quotes gk-bridge's exit codes
 $grillF = Join-Path $env:USERPROFILE '.claude\skills\grill-me\SKILL.md'
