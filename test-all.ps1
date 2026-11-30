@@ -563,8 +563,11 @@ $pieces = 'skills\grill-me', 'skills\orchestrate', 'skills\unity-export', 'skill
 $noPiece = @($pieces | Where-Object { -not (Test-Path -LiteralPath (Join-Path $env:USERPROFILE ".claude\$_")) } | ForEach-Object { '~/.claude/' + ($_ -replace '\\', '/') })
 Check "user-level layer: all $($pieces.Count) pieces in ~/.claude (README, Global Claude katmani)" (-not $noPiece) ("missing: " + ($noPiece -join ', '))
 # rtk (optional): its Bash hook rewrites "git push -f" to "rtk git push -f", which no "Bash(git ...)" ask rule matches,
-# so each needs an "rtk "-prefixed twin; and the rewritten command needs rtk on Bash's PATH (the ~/.local/bin shim)
-$userJson = Get-Content -LiteralPath (Join-Path $env:USERPROFILE '.claude\settings.json') -Raw
+# so each needs an "rtk "-prefixed twin; and the rewritten command needs rtk on Bash's PATH (the ~/.local/bin shim).
+# Ceiling: only "Bash(git ...)" ask rules, the only Bash ask rules today; a non-git Bash ask or deny rule rtk rewrites
+# would need the same twin, and this line widened to it.
+$userJsonF = Join-Path $env:USERPROFILE '.claude\settings.json'
+$userJson = if (Test-Path -LiteralPath $userJsonF) { Get-Content -LiteralPath $userJsonF -Raw } else { '' }
 if ($userJson -match '"rtk hook claude"') {
     $userAsk = @(($userJson | ConvertFrom-Json).permissions.ask)
     $noTwin = @($userAsk | Where-Object { $_ -like 'Bash(git *' } | Where-Object { $userAsk -notcontains ($_ -replace '^Bash\(', 'Bash(rtk ') })
