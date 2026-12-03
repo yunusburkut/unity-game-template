@@ -68,8 +68,10 @@ copies until migrated one by one.
 ## Windows gotchas
 
 - PowerShell 5.1: `ConvertTo-Json` escapes `& ' < >` as `\u00XX` and writes CRLF; fix both before writing JSON. No
-  Node or system Python on this machine; run Python through Blender
-  (`blender --background --factory-startup --python-exit-code 1 --python <file>`).
+  system Python on this machine; run Python through Blender
+  (`blender --background --factory-startup --python-exit-code 1 --python <file>`). Node.js is here only for Forma
+  (`npm i -g forma-3d`), a helper for simple hard-surface props whose `.glb` goes through Blender to FBX; the repo's
+  checks must not need Node.
 - Blender MCP `*_for_cli` calls time out unless the extension's `blmcp\tools_helpers\blender_cli.py` passes
   `stdin=subprocess.DEVNULL` to `subprocess.run`; an extension update drops this local patch. Recipe: README.md,
   Blender step 5; `test-all.ps1` checks it.
