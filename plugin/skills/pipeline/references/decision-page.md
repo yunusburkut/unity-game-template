@@ -34,7 +34,10 @@ file adds only what a decision page holds. The page file goes in the scratchpad.
    small line. Right `Seçimlerinle`: every question's currently checked option combined, redrawn live on the form's
    `change`, with the checked ids under it (`q1-b · q2-b · q3-b`). A question set to `Diğer` stays at its `Şu an`
    value in the panel and reads `q2: Diğer` in that line. A question that is not visual (a number, a text, a rule)
-   makes the hero a two-column `Şu an | Seçimlerinle` table, one row per question, updated the same way.
+   makes the hero a two-column `Şu an | Seçimlerinle` table, one row per question, updated the same way. With no
+   current state (new-game shaping before the game exists, a first-round style pick), the hero keeps only the
+   `Seçimlerinle` panel and its id line. A multi-pick question (idea cards) uses checkboxes: read it with
+   `fd.getAll(q)` and draw every checked option into the panel.
 3. Per question, one section:
    - the question in one line and what it changes in the build;
    - 2-4 option cards side by side (stacked on a phone), each with a stable id (`q1-a`), a mock-up, 2-4 trade-off
