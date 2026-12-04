@@ -29,18 +29,55 @@ file adds only what a decision page holds. The page file goes in the scratchpad.
 
 1. A header: the game, the card or feature in one line, and what happens after the pick ("seçimler spec kartına
    yazılır, sonra yapılır").
-2. Per question, one section:
+2. A before/after hero, every page, above the questions: two large panels side by side (stacked on a phone). Left
+   `Şu an`: the game as it behaves today, or the previous round's picks (`Tur 1 seçimlerin`), with its values in one
+   small line. Right `Seçimlerinle`: every question's currently checked option combined, redrawn live on the form's
+   `change`, with the checked ids under it (`q1-b · q2-b · q3-b`). A question set to `Diğer` stays at its `Şu an`
+   value in the panel and reads `q2: Diğer` in that line. A question that is not visual (a number, a text, a rule)
+   makes the hero a two-column `Şu an | Seçimlerinle` table, one row per question, updated the same way.
+3. Per question, one section:
    - the question in one line and what it changes in the build;
    - 2-4 option cards side by side (stacked on a phone), each with a stable id (`q1-a`), a mock-up, 2-4 trade-off
      lines (player effect, cost S/M/L, PC/phone/WebGL notes, per-frame cost when it has one) and the recommended one
      marked `Önerilen` and pre-selected;
+   - each card's mock-up is the right panel with only that question set to the card's option: the other questions
+     follow the options checked now, and the cards redraw on the same `change`. A card differs from `Seçimlerinle` in
+     one variable, and a question that depends on another (a fade time when `Şu an` vanishes at once) still shows its
+     difference. `Şu an` appears only in the left panel;
    - an `Diğer` option with a free-text field.
-3. Mock-ups show this game's own content from DESIGN.md: inline SVG for layouts, screens, level shapes and curves;
-   a small CSS/JS loop for timing, easing and shake (a button that plays each option side by side). Sketches, not
-   art; never an existing game's name, characters, art or levels.
-4. Numbers come from the calling skill's references or the game's DESIGN.md and ScriptableObjects, never invented; a
+4. Mock-ups show this game's own content from DESIGN.md: inline SVG or one canvas for layouts, screens, level shapes
+   and curves; a looping animation for timing, easing and shake, all panels on one clock. A page with a timed or felt
+   question has three shared controls above the hero: `Durdur`/`Oynat`, `Yavaş çekim 4×` and `Farkı büyüt ×3 (yalnız
+   sayfada)`; under `prefers-reduced-motion` it starts paused. Sketches, not art; never an existing game's name,
+   characters, art or levels.
+5. Numbers come from the calling skill's references or the game's DESIGN.md and ScriptableObjects, never invented; a
    starting guess says so.
-5. Text in Turkish, programming and engine terms in English; a note field and a `Seçimleri gönder` button at the end.
+6. Text in Turkish, programming and engine terms in English; a note field and a `Seçimleri gönder` button at the end.
+
+One config and one draw function feed every panel, so the hero and the cards cannot drift apart. The shape the user
+picked as the model (WreckCity, `Vuruş ezilmesi seçimi`, https://claude.ai/artifact/PLFrUF69Te63QLsj6w26Gd); that
+page's cards still start from `BASE`, the skeleton below starts them from `pick`:
+
+```js
+const BASE = { q1: 'q1-a', q2: 'q2-a' };            // Şu an: today, or the last round's picks
+const pick = { q1: 'q1-b', q2: 'q2-b' };            // Seçimlerinle: the pre-selected Önerilen ids
+function cfgOf(key) {                                // <canvas data-cfg="now|pick|q1-c">
+  if (key === 'now') return BASE;
+  if (key === 'pick') return pick;
+  return Object.assign({}, pick, { [key.split('-')[0]]: key });   // the picks, one question changed
+}
+function draw(canvas, cfg, t, amp) { /* the game's mock-up at time t; amp 3 when Farkı büyüt is on */ }
+form.addEventListener('change', () => {              // Diğer keeps BASE; the id line under the right panel
+  const fd = new FormData(form), ids = [];
+  for (const q in pick) {
+    const v = fd.get(q);
+    pick[q] = v === 'other' ? BASE[q] : v;
+    ids.push(v === 'other' ? q + ': Diğer' : v);
+  }
+  pickline.textContent = ids.join(' · ');
+});
+// one requestAnimationFrame loop: t += dt * (paused ? 0 : slow ? 0.25 : 1); draw every canvas[data-cfg]
+```
 
 ## How the picks come back
 
